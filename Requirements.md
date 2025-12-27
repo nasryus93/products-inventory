@@ -18,7 +18,7 @@ Requirements
         - created_at, Timestamp, Auto-generated
         - updated_at, Timestamp, Auto-generated
 
-- Controller
+- Controller (logic)
     - ProductsController
     - UsersController
 
