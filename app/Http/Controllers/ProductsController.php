@@ -14,7 +14,7 @@ class ProductsController extends Controller
         // wakilkan guna variable $products
         // return as json response
         $products = Product::all();
-        return $products;
+        return response()->json($products, 200);
     }
 
     public function store(Request $request){
@@ -36,6 +36,43 @@ class ProductsController extends Controller
         return response()->json([
             'success' => true,
             'product' => $product
-        ], 201); 
+        ], 201);
     }
+
+    public function update(Request $request, $id){
+        // get the request via Request class
+        // get the input: name, description, price, stock
+        // validate the data, make sure datatype is correct
+        // find the product by id using Product model and method findOrFail()
+        // update the product details using method update()
+        // return json response saying update operation successful
+        $validated = $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'description' => 'sometimes|nullable|text',
+            'price' => 'sometimes|required|decimal:10,2',
+            'stock' => 'sometimes|integer|default:0',
+        ]);
+
+        $product = Product::findOrFail($id);
+        $product->update($validated);
+
+        return response()->json([
+            'success' => true,
+            'product' => $product
+        ], 200);
+    }
+
+    public function destroy($id){
+        // find the product by id using Product model and method findOrFail()
+        // delete the product using method delete()
+        // return json response saying delete operation successful
+        $product = Product::findOrFail($id);
+        $product->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Product deleted successfully'
+        ], 204);
+    }
+
 }
