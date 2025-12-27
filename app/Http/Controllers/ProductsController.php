@@ -17,6 +17,13 @@ class ProductsController extends Controller
         return response()->json($products, 200);
     }
 
+    public function show($id){
+        // find the product by id using Product model and method findOrFail()
+        // return as json response
+        $product = Product::findOrFail($id);
+        return response()->json($product, 200);
+    }
+
     public function store(Request $request){
         // get the request via Request class
         // get the input: name, description, price, stock
