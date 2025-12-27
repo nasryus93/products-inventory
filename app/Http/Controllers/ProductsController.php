@@ -22,20 +22,20 @@ class ProductsController extends Controller
         // get the input: name, description, price, stock
         // validate the data, make sure datatype is correct
         // make the Product model save data into 'products' table guna method create()
-        // return as json response saying store operation successful
+        // return json response saying store operation successful
         $validated = $request->validate([
-            /*
-            $table->string('name', 255); //name, String (255), Required
-            $table->text('description')->nullable(); //description, Text, Nullable
-            $table->decimal('price', 10, 2); //price, Decimal (10,2), Required
-            $table->integer('stock')->default(0); //stock, Integer, Default: 0
-            */
             'name' => 'required|string|max:255',
             'description' => 'nullable|text',
             'price' => 'required|decimal:10,2',
-            'stock' => 'required|integer',
+            'stock' => 'integer|default:0',
         ]);
+
+        // saving/storing data into the products table in database
         $product = Product::create($validated);
-        return response()->json(['message' => 'Product created successfully', 'product' => $product], 201); 
+
+        return response()->json([
+            'success' => true,
+            'product' => $product
+        ], 201); 
     }
 }
