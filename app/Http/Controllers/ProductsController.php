@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class ProductsController extends Controller
 {   // get all, store, update, destroy
@@ -15,7 +16,8 @@ class ProductsController extends Controller
         // wakilkan guna variable $products
         // return as json response
         $products = Product::all();
-        return response()->json($products, 200);
+        //return response()->json($products, 200);
+        return response()->json($products, Response::HTTP_OK);
     }
 
     public function show($id){
