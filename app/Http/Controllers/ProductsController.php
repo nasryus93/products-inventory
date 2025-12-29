@@ -24,7 +24,7 @@ class ProductsController extends Controller
         // find the product by id using Product model and method findOrFail()
         // return as json response
         $product = Product::findOrFail($id);
-        return response()->json($product, 200);
+        return response()->json($product, Response::HTTP_OK);
     }
 
     public function store(Request $request){
@@ -45,8 +45,10 @@ class ProductsController extends Controller
 
         return response()->json([
             'success' => true,
-            'product' => $product
-        ], 201);
+            'message' => 'Added successfully',
+            'data' => $product
+        //], 201);
+        ], Response::HTTP_CREATED);
     }
 
     public function update(Request $request, $id){
@@ -68,8 +70,10 @@ class ProductsController extends Controller
 
         return response()->json([
             'success' => true,
-            'product' => $product
-        ], 200);
+            'message' => 'Updated successfully',
+            'data' => $product
+        //], 200);
+        ], Response::HTTP_OK);
     }
 
     public function destroy($id){
@@ -81,8 +85,9 @@ class ProductsController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Product deleted successfully'
-        ], 204);
+            'message' => 'Deleted successfully'
+        //], 204);
+        ], Response::HTTP_NO_CONTENT);
     }
 
 }
