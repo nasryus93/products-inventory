@@ -1,0 +1,25 @@
+meta {
+  name: Update a product
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:8000/api/products/{id}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Sticker Kereta",
+    "description": "Sticker untuk kereta parking di dalam kawasan flat",
+    "price": "15.00",
+    "stock": "274"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
