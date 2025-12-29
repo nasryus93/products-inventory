@@ -35,9 +35,11 @@ class ProductsController extends Controller
         // return json response saying store operation successful
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|text',
-            'price' => 'required|decimal:10,2',
-            'stock' => 'integer|default:0',
+            'description' => 'nullable|string|max:65535',
+            'price' => 'required|numeric|min:0|max:99999999.99', //|decimal:2',
+            //'price' => 'required|required:decimal:10,2',
+            //'price' => 'required|decimal:10,2',
+            'stock' => 'integer',
         ]);
 
         // saving/storing data into the products table in database
@@ -60,9 +62,11 @@ class ProductsController extends Controller
         // return json response saying update operation successful
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
-            'description' => 'sometimes|nullable|text',
-            'price' => 'sometimes|required|decimal:10,2',
-            'stock' => 'sometimes|integer|default:0',
+            'description' => 'sometimes|nullable|string|max:65535',
+            //'price' => 'sometimes|required:decimal:10,2',
+            //'price' => 'sometimes|required|decimal:10,2',
+            'price' => 'required|numeric|min:0|max:99999999.99', //|decimal:2',
+            'stock' => 'sometimes|integer',
         ]);
 
         $product = Product::findOrFail($id);
