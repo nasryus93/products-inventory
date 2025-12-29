@@ -1,0 +1,16 @@
+meta {
+  name: Get a product after added
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:8000/api/products/{id}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
